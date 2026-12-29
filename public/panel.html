@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yayın paneli</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Yayın paneli</h1>
+  <label for="password">Şifre</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="main">Giriş yap</button>
+  <p id="loginError" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header>
+    <button id="live" aria-pressed="false">Yayın kapalı</button>
+    <dl id="stats"></dl>
+    <button id="logout">Çıkış</button>
+  </header>
+  <nav id="tabs" aria-label="Bölümler">
+    <button data-tab="feed" aria-pressed="true">Yorumlar</button><button data-tab="saved" aria-pressed="false">Ayrılanlar</button><button data-tab="setup" aria-pressed="false">Ayarlar</button>
+  </nav>
+  <main data-tab="feed">
+    <section id="feed" aria-label="Yorumlar">
+      <div class="bar">
+        <div id="sources" role="group" aria-label="Kaynak">
+          <button data-source="" aria-pressed="true">Hepsi</button><button data-source="site" aria-pressed="false">Site</button><button data-source="pump" aria-pressed="false">pump.fun</button><button data-source="x" aria-pressed="false">X</button>
+        </div>
+        <button id="questions" aria-pressed="false">Sadece sorular</button>
+        <input id="search" type="search" placeholder="Yorumlarda ara" aria-label="Yorumlarda ara">
+        <div role="group" aria-label="Yazı boyu"><button id="smaller" aria-label="Yazıyı küçült">A−</button><button id="bigger" aria-label="Yazıyı büyüt">A+</button></div>
+      </div>
+      <ol id="list" tabindex="0"></ol>
+      <button id="newest" hidden></button>
+      <form id="say"><input id="text" maxlength="400" placeholder="Site sohbetine Santa olarak yaz" aria-label="Site sohbetine Santa olarak yaz" required><button class="main">Gönder</button></form>
+    </section>
+    <aside>
+      <section id="saved"><h2>Cevaplamak için ayırdıkların</h2><ol id="savedList"></ol></section>
+      <section id="setup">
+        <details open><summary>Görev oylaması</summary>
+          <div id="pollNow"></div>
+          <form id="pollForm">
+            <label>Soru <input name="question" maxlength="80" value="What should Santa do next?"></label>
+            <label>Görevler, her satıra bir tane (2-4) <textarea name="options" rows="4"></textarea></label>
+            <div class="row"><button type="button" id="ideas">Fikir ver</button><button class="main">Oylamayı başlat</button></div>
+            <p class="error" role="alert"></p>
+          </form>
+        </details>
+        <details><summary>Market cap hedefleri</summary>
+          <form id="goalForm">
+            <p>Kaydedince sitede yayınlanır. Hedefe ulaşıldığında söz kilitlenir. 48 saat içinde kanıt bağlantısı eklemezsen sitede “naughty” görünür.</p>
+            <div id="goalRows"></div>
+            <div class="row"><button type="button" id="goalAdd">Hedef ekle</button><button type="button" id="goalDraft">Taslağı doldur</button><button class="main">Hedefleri yayınla</button></div>
+            <p class="error" role="alert"></p>
+          </form>
+        </details>
+        <details><summary>Yayın ve coin bilgileri</summary>
+          <form id="configForm"></form>
+        </details>
+        <details><summary>Yasaklılar</summary><p id="bans"></p><button id="unban">Bütün yasakları kaldır</button></details>
+      </section>
+    </aside>
+  </main>
+</div>
+<p id="toast" role="status"></p>
+<script type="module" src="/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "santas-off-work",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "not_found_handling": "404-page" },
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true }
+  // Gizli değerler (wrangler secret put ...):
+  //   ADMIN_PASSWORD   panel şifresi, en az 12 karakter (zorunlu)
+  //   X_BEARER_TOKEN   X gönderi yanıtlarını okumak için (isteğe bağlı, ücretli)
+}
