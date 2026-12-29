@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa's off work</title>
+<meta name="description" content="Christmas is done and Santa has the year off. He's live, he's bored, and chat picks what he does next.">
+<meta property="og:title" content="Santa's off work">
+<meta property="og:description" content="Christmas is done. He's live, he's bored, and chat picks what he does next.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b5172d">
+<link rel="icon" href="/icon.png">
+<link rel="preload" href="/fonts/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1 class="sr">Santa's off work</h1>
+  <canvas id="yoke" aria-hidden="true"></canvas>
+</header>
+<main>
+  <section class="stage" aria-label="Stream and chat">
+    <div class="screen patch">
+      <div id="player"></div>
+      <div id="idle">
+        <canvas id="santa" role="img" aria-label="A knitted Santa in sunglasses, sitting by the sea"></canvas>
+        <p id="idleText">Santa is out. The stream starts here when he's back.</p>
+        <button id="watch" hidden>Watch the stream</button>
+      </div>
+    </div>
+    <div class="chat tag">
+      <div class="chatHead"><h2>Talk to Santa</h2><span id="online"></span></div>
+      <ol id="messages" tabindex="0" aria-label="Chat messages"></ol>
+      <form id="say" autocomplete="off">
+        <label class="sr" for="name">Your name</label>
+        <input id="name" name="name" maxlength="24" placeholder="Your name" required>
+        <label class="sr" for="text">Your message</label>
+        <input id="text" name="text" maxlength="240" placeholder="Tell him something" required>
+        <button>Send</button>
+        <p id="sayError" role="alert"></p>
+      </form>
+    </div>
+    <nav id="elsewhere" aria-label="Other places to watch"></nav>
+  </section>
+
+  <section class="dares" id="dares" hidden aria-labelledby="dareTitle">
+    <div class="daresIn">
+      <h2 id="dareTitle"></h2>
+      <p id="dareNote"></p>
+      <div id="scarves"></div>
+    </div>
+  </section>
+
+  <section class="count" aria-labelledby="countText">
+    <canvas id="days" aria-hidden="true"></canvas>
+    <p class="sr" id="countText"></p>
+  </section>
+
+  <section class="goals" id="goals" hidden aria-labelledby="goalsTitle">
+    <div class="goalsIn">
+      <h2 id="goalsTitle">Santa's on his own list this year</h2>
+      <p id="goalsNote">When the coin's market cap reaches a stocking, he has 48 hours to do what's in it and post the proof. If he doesn't, he goes on the naughty list, right here, for everyone to see.</p>
+      <p id="capNow"></p>
+      <ol id="line"></ol>
+      <p class="fine">The people behind this site hold the coin and can sell it at any time, including before any of these are reached. They may never be reached. Don't buy because of this list.</p>
+    </div>
+  </section>
+
+  <section class="coin" id="coin" hidden>
+    <div class="care tag">
+      <h2 id="coinName"></h2>
+      <p>This is the only contract. Santa will never message you a different one.</p>
+      <code id="contract"></code>
+      <button id="copy">Copy contract</button>
+      <ul class="careList">
+        <li><svg viewBox="0 0 32 32"><path d="M3 10l4 17h18l4-17M3 10c4 4 7-3 12 0s8 3 14 0M9 6l14 23M23 6L9 29"/></svg>This is a meme coin. It promises nothing, and you can lose everything you put in.</li>
+        <li><svg viewBox="0 0 32 32"><path d="M16 5l12 22H4zM8 5l17 24"/></svg>The people behind this site hold the coin and can sell it at any time.</li>
+        <li><svg viewBox="0 0 32 32"><path d="M5 5h22v22H5z"/><circle cx="16" cy="16" r="8"/></svg>The stream, the chat and the votes are free. You never need to buy to take part.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer><p>Knitted by hand. Santa is played by a person in a suit. Sorry.</p></footer>
+<noscript><p class="nojs">The chat and the stream need JavaScript.</p></noscript>
+<script type="module" src="/site.js"></script>
+</body>
+</html>
